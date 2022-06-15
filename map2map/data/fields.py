@@ -65,7 +65,7 @@ class FieldDataset(Dataset):
             raise FileNotFoundError('file not found for {}'.format(in_patterns))
         self.is_read_once = np.full(self.nfile, False)
 
-        self.style_col = [0]
+        self.style_col = [0]  # HACK, taking Omega_m
         self.style_size = np.loadtxt(self.style_files[0])[self.style_col].shape[0]
         self.in_chan = [np.load(f, mmap_mode='r').shape[0]
                         for f in self.in_files[0]]
